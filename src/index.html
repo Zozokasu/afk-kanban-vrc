@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VRChat看板テクスチャ生成</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <h1>VRChat 看板テクスチャジェネレータ</h1>
+        <p>10種類の表示を 2048x2048 PNG テクスチャとして生成します。</p>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="preview-panel">
+        <div class="panel-header">
+          <h2>プレビュー</h2>
+          <p>リアルタイムで表示を確認できます。</p>
+        </div>
+        <div class="preview-frame">
+          <canvas id="textureCanvas" width="2048" height="2048" aria-label="看板テクスチャプレビュー"></canvas>
+        </div>
+        <div class="actions">
+          <button id="saveBtn" type="button">保存</button>
+          <p class="hint">保存ボタンを押すと PNG が生成され、ダウンロードが始まります。</p>
+        </div>
+      </section>
+
+      <section class="input-panel">
+        <div class="panel-header">
+          <h2>テキスト入力</h2>
+          <p>各欄は 2 行まで表示できます。3 行目以降は無視されます。</p>
+        </div>
+        <div class="input-grid">
+          <label class="input-card">
+            <span>1.</span>
+            <textarea class="text-input" data-index="0">デスクトップで
+作業をしています</textarea>
+          </label>
+          <label class="input-card">
+            <span>2.</span>
+            <textarea class="text-input" data-index="1">アバターの改変を
+しています</textarea>
+          </label>
+          <label class="input-card">
+            <span>3.</span>
+            <textarea class="text-input" data-index="2">Blenderで
+作業をしています</textarea>
+          </label>
+          <label class="input-card">
+            <span>4.</span>
+            <textarea class="text-input" data-index="3">Unityで
+作業をしています</textarea>
+          </label>
+          <label class="input-card">
+            <span>5.</span>
+            <textarea class="text-input" data-index="4">別のゲームで
+遊んでいます</textarea>
+          </label>
+          <label class="input-card">
+            <span>6.</span>
+            <textarea class="text-input" data-index="5">ご飯を食べています</textarea>
+          </label>
+          <label class="input-card">
+            <span>7.</span>
+            <textarea class="text-input" data-index="6">寝ています</textarea>
+          </label>
+          <label class="input-card">
+            <span>8.</span>
+            <textarea class="text-input" data-index="7">在宅ワークを
+しています</textarea>
+          </label>
+          <label class="input-card">
+            <span>9.</span>
+            <textarea class="text-input" data-index="8">お手洗いに
+行っています</textarea>
+          </label>
+          <label class="input-card">
+            <span>10.</span>
+            <textarea class="text-input" data-index="9">少し席を
+外しています</textarea>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>作者: Zozokasu</p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
