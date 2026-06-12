@@ -3,29 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VRChat看板テクスチャ生成</title>
+    <title>看板文字テクスチャカスタマイズ</title>
+    <link rel="icon" href="./ZozokasuIcon.webp" type="image/webp">
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="site-header">
-      <div>
-        <h1>VRChat 看板テクスチャジェネレータ</h1>
-        <p>10種類の表示を 2048x2048 PNG テクスチャとして生成します。</p>
+      <div class="header-inner">
+        <img class="header-icon" src="./ZozokasuIcon.webp" alt="Zozokasu"> 
+        <div>
+          <h1>看板文字テクスチャ作成ツール</h1>
+          <p>看板に表示する文字用のテクスチャを作るためのツールです。</p>
+        </div>
       </div>
     </header>
 
     <main class="app-shell">
       <section class="preview-panel">
         <div class="panel-header">
-          <h2>プレビュー</h2>
-          <p>リアルタイムで表示を確認できます。</p>
+          <h2>テクスチャのプレビュー</h2>
+          <p class="hint">💡テキストは枠からはみ出さないようにしてください。</p>
+        </div>
+        <div class="actions">
+          <button id="saveBtn" type="button">💾テクスチャを保存💾</button>
         </div>
         <div class="preview-frame">
           <canvas id="textureCanvas" width="2048" height="2048" aria-label="看板テクスチャプレビュー"></canvas>
-        </div>
-        <div class="actions">
-          <button id="saveBtn" type="button">保存</button>
-          <p class="hint">保存ボタンを押すと PNG が生成され、ダウンロードが始まります。</p>
         </div>
       </section>
 
@@ -62,7 +65,8 @@
           </label>
           <label class="input-card">
             <span>6.</span>
-            <textarea class="text-input" data-index="5">ご飯を食べています</textarea>
+            <textarea class="text-input" data-index="5">ご飯を
+食べています</textarea>
           </label>
           <label class="input-card">
             <span>7.</span>

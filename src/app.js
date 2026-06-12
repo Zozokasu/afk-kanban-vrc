@@ -5,8 +5,8 @@ const textInputs = Array.from(document.querySelectorAll(".text-input"));
 const textColor = "#0E59AB";
 const cellWidth = 1024;
 const cellHeight = 384;
-const fontSize = 150;
-const lineHeight = 140;
+const fontSize = 170;
+const lineHeight = 160;
 const fontFamily = "Source Han Sans VF";
 const storageCookieName = "afk-kanban-texts";
 const storageMaxAge = 60 * 60 * 24 * 30; // 30 日
@@ -39,6 +39,26 @@ function drawTexture() {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = textColor;
+
+  ctx.strokeStyle = "#9CA3AF";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2, 0);
+  ctx.lineTo(canvas.width / 2, canvas.height);
+  
+  ctx.moveTo(0,0);
+  ctx.lineTo(canvas.width, 0);
+  ctx.lineTo(canvas.width, canvas.height);
+  ctx.lineTo(0, canvas.height);
+ctx.lineTo(0, 0);
+
+  for (let row = 1; row <= 5; row += 1) {
+    const y = cellHeight * row;
+    ctx.moveTo(0, y);
+    ctx.lineTo(canvas.width, y);
+  }
+  ctx.stroke();
 
   for (let index = 0; index < 10; index += 1) {
     const cellX = (index % 2) * cellWidth;
