@@ -26,39 +26,34 @@ async function loadFont() {
 }
 
 function render() {
-  drawTexture();
+  drawTexture(ctx, true);
 }
 
-function drawTexture() {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+function drawTexture(renderCtx, includeGuides = true) {
+  renderCtx.setTransform(1, 0, 0, 1, 0, 0);
+  renderCtx.clearRect(0, 0, canvas.width, canvas.height);
+  renderCtx.fillStyle = "#FFFFFF";
+  renderCtx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.font = `900 ${fontSize}px "${fontFamily}"`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = textColor;
+  renderCtx.font = `900 ${fontSize}px "${fontFamily}"`;
+  renderCtx.textAlign = "center";
+  renderCtx.textBaseline = "middle";
+  renderCtx.fillStyle = textColor;
 
-  ctx.strokeStyle = "#9CA3AF";
-  ctx.lineWidth = 2;
+  if (includeGuides) {
+    renderCtx.strokeStyle = "#9CA3AF";
+    renderCtx.lineWidth = 2;
+    renderCtx.beginPath();
+    renderCtx.moveTo(canvas.width / 2, 0);
+    renderCtx.lineTo(canvas.width / 2, canvas.height);
 
-  ctx.beginPath();
-  ctx.moveTo(canvas.width / 2, 0);
-  ctx.lineTo(canvas.width / 2, canvas.height);
-  
-  ctx.moveTo(0,0);
-  ctx.lineTo(canvas.width, 0);
-  ctx.lineTo(canvas.width, canvas.height);
-  ctx.lineTo(0, canvas.height);
-ctx.lineTo(0, 0);
-
-  for (let row = 1; row <= 5; row += 1) {
-    const y = cellHeight * row;
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvas.width, y);
+    for (let row = 1; row <= 5; row += 1) {
+      const y = cellHeight * row;
+      renderCtx.moveTo(0, y);
+      renderCtx.lineTo(canvas.width, y);
+    }
+    renderCtx.stroke();
   }
-  ctx.stroke();
 
   for (let index = 0; index < 10; index += 1) {
     const cellX = (index % 2) * cellWidth;
@@ -69,18 +64,18 @@ ctx.lineTo(0, 0);
       continue;
     }
 
-    ctx.save();
-    ctx.setTransform(0.704, 0, 0, 1, 0, 0);
+    renderCtx.save();
+    renderCtx.setTransform(0.704, 0, 0, 1, 0, 0);
     const centerX = (cellX + cellWidth / 2) / 0.704;
     const centerY = cellY + cellHeight / 2;
 
     if (lines.length === 1) {
-      ctx.fillText(lines[0], centerX, centerY);
+      renderCtx.fillText(lines[0], centerX, centerY);
     } else {
-      ctx.fillText(lines[0], centerX, centerY - lineHeight / 2);
-      ctx.fillText(lines[1], centerX, centerY + lineHeight / 2);
+      renderCtx.fillText(lines[0], centerX, centerY - lineHeight / 2);
+      renderCtx.fillText(lines[1], centerX, centerY + lineHeight / 2);
     }
-    ctx.restore();
+    renderCtx.restore();
   }
 }
 
@@ -128,7 +123,14 @@ function saveInputsToCookie() {
 
 function handleSave() {
   render();
-  const dataUrl = canvas.toDataURL("image/png");
+  const exportCanvas = document.createElement("canvas");
+  exportCanvas.width = canvas.width;
+  exportCanvas.height = canvas.height;
+  const exportCtx = exportCanvas.getContext("2d");
+
+  drawTexture(exportCtx, false);
+
+  const dataUrl = exportCanvas.toDataURL("image/png");
   const link = document.createElement("a");
   link.href = dataUrl;
   link.download = "afk-kanban-texture.png";
